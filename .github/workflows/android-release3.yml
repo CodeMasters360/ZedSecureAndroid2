@@ -194,7 +194,7 @@ jobs:
           echo "snowflake=$SNOWFLAKE conjure=$CONJURE lyrebird=$LYREBIRD"
           NDK=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)
           BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
-          src() { go mod download -json "$1@$2" | python3 -c 'import sys, json; print(json.load(sys.stdin)["Dir"])'; }
+          src() { go mod download -json "$1@$2" | python3 -c 'import sys, json; d = json.load(sys.stdin); sys.exit(f"Go Error: {d[\"Error\"]}") if "Error" in d else print(d["Dir"])'; }
           LYREBIRD_DIR=$(src gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird "$LYREBIRD")
           CONJURE_DIR=$(src gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/conjure "$CONJURE")
           SNOWFLAKE_DIR=$(src gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/v2 "$SNOWFLAKE")
